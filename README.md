@@ -6,18 +6,7 @@ The default demonstration **replays simulated fixture scores** over two syntheti
 
 This is an independent parcel-inspection example based on the documented multimodal interface. It does not claim to recreate an unavailable application's interface, unseen video code, or model results. Image support is experimental; the thresholds below are demonstration policy values, not measured calibration guarantees.
 
-```mermaid
-flowchart TD
-    I["One or more parcel images"] --> P["Rotate, resize, encode"]
-    P --> Q["One batch: Choice, Score, Noul"]
-    Q --> F["Simulated fixture replay"]
-    Q --> L["Optional live Jev API"]
-    F --> V["Validate typed answers"]
-    L --> V
-    V --> R["Confidence and probability policy"]
-    R --> A["Acceptance recommendation"]
-    R --> H["Human review recommendation"]
-```
+![Multimodal Decision Router · Architecture and data flow](docs/architecture.svg)
 
 ## Quick start
 
@@ -27,7 +16,7 @@ Requires Python 3.10 or later.
 python -m venv .venv
 # Linux/macOS/WSL:
 source .venv/bin/activate
-# Windows PowerShell instead: .venv\Scripts\Activate.ps1
+# Windows PowerShell instead: .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 python app.py demo
 python app.py demo --scenario uncertain
@@ -63,7 +52,7 @@ The validator checks response question names and types, finite numeric values, d
 
 An acceptance recommendation requires `condition == intact`, selected condition probability at least `0.8`, condition and severity confidence at least `0.8`, severity below `1`, and human-review probability below `0.2`. Every other valid result goes to human review. The program prints a recommendation and its reasons; it performs no approval, shipping, or other external action.
 
-## CODE MAP
+## Code map
 
 | File | Responsibility and connections |
 | --- | --- |
